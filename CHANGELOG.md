@@ -2,6 +2,13 @@
 > from upstream. For the original project's history before the fork, see
 > [richardhopton/smartbed-mqtt](https://github.com/richardhopton/smartbed-mqtt/blob/main/CHANGELOG.md).
 
+## v1.1.22-reverie.29
+
+**Changes**
+
+- (Common) Mask the Bluetooth proxy `encryptionKey` in the add-on Configuration tab. It was declared as a plain validated string, so Home Assistant showed the proxy's API encryption key in clear text; it's now a password field like the proxy `password` next to it. Saved keys carry over unchanged. Home Assistant has no way to combine a password field with the old base64 format check, so a mistyped key is no longer rejected on save - it shows up in the log as a failed proxy connection instead
+- (Docs) README: how to connect to an encrypted ESPHome proxy (new ESPHome installs encrypt the API by default), where to find the key, and what `Bad format: Encryption expected` in the log means
+
 ## v1.1.22-reverie.28
 
 **Bug Fixes**

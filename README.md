@@ -63,6 +63,24 @@ reverieDevices:
 
 If your ESP32's `.local` hostname doesn't resolve, use its IP address instead.
 
+### Encrypted ESPHome proxies
+
+New ESPHome installs encrypt the proxy's API by default (the ESPHome Builder shows an **Enable encryption** button if
+yours isn't). If your proxy is encrypted, the add-on needs its key:
+
+1. In the **ESPHome Builder**, on the proxy's card, open **⋮ → Show API key** and copy it. (It's also the `api:` →
+   `encryption:` → `key:` value in the proxy's YAML, or the matching entry in ESPHome's `secrets.yaml`.)
+2. Add it to the proxy's entry here:
+
+   ```yaml
+   bleProxies:
+     - host: your-ble-proxy.local
+       encryptionKey: "paste-the-key-here"
+   ```
+
+If the log shows `Bad format: Encryption expected`, the proxy is encrypted and the key is missing or wrong. If you
+turn encryption on later (or re-flash the proxy with a new key), update it here too.
+
 Save, go to the **Info** tab, and click **Start**. Check the **Log** tab for a line like:
 
 ```
